@@ -50,6 +50,23 @@ body {
 
 ::selection { background: #cfe0d4; }
 
+/* Slim paper-toned scrollbars everywhere. */
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: rgba(47, 91, 77, 0.32) transparent; }
+  .auth-story { scrollbar-color: rgba(143, 201, 173, 0.45) transparent; }
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(47, 91, 77, 0.36);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(47, 91, 77, 0.55); background-clip: padding-box; }
+*::-webkit-scrollbar-corner { background: transparent; }
+.auth-story::-webkit-scrollbar-thumb { background: rgba(143, 201, 173, 0.45); background-clip: padding-box; }
+
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--serif);
@@ -398,7 +415,7 @@ button { cursor: pointer; }
 
 /* ---------- ask view ---------- */
 
-.ask-view { display: flex; flex-direction: column; min-height: 0; padding-top: 2.2rem; padding-bottom: 3rem; }
+.ask-view { display: flex; flex-direction: column; min-height: 0; padding-top: 2.2rem; padding-bottom: 2rem; }
 .ask-view.has-conversation { padding-bottom: 2rem; }
 
 .ask-header {
@@ -454,7 +471,7 @@ button { cursor: pointer; }
 
 .ask-prompt-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.75rem;
 }
 .prompt-card {
@@ -903,7 +920,7 @@ button { cursor: pointer; }
 
 /* ---------- auth ---------- */
 
-.auth-page { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.auth-page { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); height: auto; min-height: 0; overflow: hidden; }
 .auth-story { display: flex; flex-direction: column; justify-content: center; gap: 1.4rem; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 3.5rem clamp(2rem, 5vw, 4.5rem); background: radial-gradient(circle at 12% 8%, rgba(88, 145, 120, 0.24), transparent 30rem), linear-gradient(160deg, #1b2b24, #101a15); color: rgba(250, 247, 238, 0.86); }
 .auth-brand { display: inline-flex; align-items: center; gap: 0.65rem; }
 .auth-story .brand-word { color: #faf7ee; font-size: 1.25rem; }
@@ -922,6 +939,12 @@ button { cursor: pointer; }
 .auth-points li::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 7px; height: 7px; border-radius: 2px; background: #8fc9ad; }
 
 .auth-panel { display: flex; align-items: center; justify-content: center; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2.5rem 1.6rem; }
+
+/* The login content fits comfortably at normal window heights; keep it chrome-free. */
+@media (min-height: 640px) {
+  .auth-story, .auth-panel { scrollbar-width: none; }
+  .auth-story::-webkit-scrollbar, .auth-panel::-webkit-scrollbar { width: 0; height: 0; }
+}
 .auth-card { display: flex; flex-direction: column; gap: 0.9rem; width: min(400px, 100%); padding: 1.8rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow); }
 .auth-card h2 { font-size: 1.4rem; }
 .auth-card > p { color: var(--muted); font-size: 0.86rem; }
@@ -958,7 +981,7 @@ button { cursor: pointer; }
   .scope-count { max-width: 100%; }
   .reader-layout { grid-template-columns: minmax(0, 1fr); }
   .page-rail { position: static; max-height: 15rem; }
-  .auth-page { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100svh; overflow: visible; }
+  .auth-page { position: static; inset: auto; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100svh; overflow: visible; }
   .auth-story, .auth-panel { overflow: visible; }
   .auth-story { padding: 2.4rem 1.5rem; }
   .citation-demo { display: none; }
