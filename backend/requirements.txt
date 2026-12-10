@@ -1,0 +1,18 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+sqlalchemy>=2.0.36,<2.1
+alembic>=1.14,<2.0
+psycopg[binary]>=3.2.3,<4.0
+pgvector>=0.3.6,<0.6
+pydantic-settings>=2.6,<3.0
+email-validator>=2.2,<3.0
+pyjwt>=2.10,<3.0
+python-multipart>=0.0.12,<1.0
+pymupdf>=1.25,<3.0
+numpy>=2.0,<3.0
+httpx>=0.28,<1.0
+fastembed>=0.4,<0.8
+
+# Dev / test
+pytest>=8.3
+pytest-cov>=6.0

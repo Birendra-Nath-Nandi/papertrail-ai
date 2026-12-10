@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+*.local
+*.tsbuildinfo
+
+# Runtime data (private uploads, local DB data)
+storage/
+!storage/.gitkeep
+*.db
+*.sqlite3
+
+# Tooling
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
